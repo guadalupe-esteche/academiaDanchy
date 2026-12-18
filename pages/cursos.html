@@ -4,523 +4,277 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Academia Danchy</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: 'Playfair Display', serif;
-    }
-  </style>
+  <title>Capacitaciones · Academia Aura</title>
+  <meta name="description" content="Academia Aura: cursos, masterclasses y carreras de estética. Proyecto demostrativo de portfolio con datos ficticios.">
+  <meta name="theme-color" content="#fbf3f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23a8445f' d='M50 4C54 38 62 46 96 50C62 54 54 62 50 96C46 62 38 54 4 50C38 46 46 38 50 4Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/aura.css">
 </head>
 
-<body class="bg-white text-gray-800">
-  <header style="background-color: #c6a9ac;" class="shadow-lg fixed top-0 left-0 w-full z-50 transition-shadow">
-    <nav class="container mx-auto flex justify-between items-center px-6 py-4 max-w-7xl">
-      <a href="../index.html#inicio.html" class="flex items-center gap-2">
-        <img src="../img/logo.png" alt="Logo" class="h-12 md:h-14 lg:h-16 transition-all duration-300">
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Principal">
+      <a href="../index.html" class="brand" aria-label="Academia Aura, inicio">
+        <span class="logo">aura<span class="logo-spark mark-box"></span></span>
+        <span class="sub-line">Academia</span>
       </a>
-      <button id="menu-toggle" class="text-white md:hidden focus:outline-none">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
       </button>
-      <ul id="menu" class="hidden md:flex gap-6 text-white text-lg md:text-xl font-medium tracking-wide">
-        <li><a href="../index.html#inicio.html" class="hover:text-[#fd0a60] transition-colors duration-200">Inicio</a>
-        </li>
-        <li><a href="../index.html#presentacion-duena" class="hover:text-[#fd0a60] transition-colors duration-200">Sobre
-            mí</a></li>
-        <li><a href="../index.html#presentacion-academia" class="hover:text-[#fd0a60] transition-colors duration-200">Sobre
-            la academia</a></li>
-        <li><a href="../index.html#certificacion-occape"
-            class="hover:text-[#fd0a60] transition-colors duration-200">Occape y avales</a></li>
-        <li><a href="#" class="hover:text-[#fd0a60] transition-colors duration-200">Capacitaciones</a></li>
+      <ul class="nav-links">
+        <li><a href="../index.html#academia">La academia</a></li>
+        <li><a href="../index.html#por-que">Por qué elegirnos</a></li>
+        <li><a href="cursos.html" aria-current="page">Capacitaciones</a></li>
+        <li><a href="../index.html#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <div id="mobile-menu" class="md:hidden hidden bg-[#c88a97]/90 backdrop-blur-md text-white px-6 pb-4">
-      <ul class="flex flex-col gap-4 text-lg font-medium">
-        <li><a href="#inicio" class="hover:text-[#fd0a60]">Inicio</a></li>
-        <li><a href="#presentacion-duena" class="hover:text-[#fd0a60]">Sobre mí</a></li>
-        <li><a href="#presentacion-academia" class="hover:text-[#fd0a60]">Sobre la academia</a></li>
-        <li><a href="#certificacion-occape" class="hover:text-[#fd0a60] transition-colors duration-200">Occape y avales</a></li>
-        <li><a href="pages/cursos.html" class="hover:text-[#fd0a60]">Capacitaciones</a></li>
-      </ul>
-    </div>
-    <script>
-      const toggle = document.getElementById('menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      toggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      window.addEventListener("scroll", function () {
-        const header = document.querySelector("header");
-        header.classList.toggle("shadow-xl", window.scrollY > 10);
-      });
-    </script>
   </header>
 
-  <main class="pt-28 pb-20 px-6 bg-gradient-to-b from-[#f7e3e7] to-white min-h-screen" id="cursos">
-    <section class="max-w-7xl mx-auto text-center text-[#6b2d3c]" data-aos="fade-up">
-
-      <!-- Cursos -->
-      <h2 class="text-4xl md:text-5xl font-extrabold mb-10 drop-shadow-md">Cursos</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-16">
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/extpest.jpg" alt="Extensiones de pestañas" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Extensiones de pestañas</h3>
-            <p class="text-gray-700 mb-3">Aprende a aplicar extensiones de pestañas de forma profesional, logrando un
-              efecto natural o voluminoso según el estilo deseado por cada cliente.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20extensiones%20de%20pestañas.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/lamincejhen.png" alt="Laminado de cejas con henna" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Laminado y perfilado de cejas con henna</h3>
-            <p class="text-gray-700 mb-3">Domina técnicas para dar forma y definición a las cejas, utilizando henna para
-              un acabado más duradero y natural.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20laminado%20y%20perfilado%20de%20cejas%20con%20henna.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/lashista.jpg" alt="Lashista profesional" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Lahista profesional</h3>
-            <p class="text-gray-700 mb-3">Formación integral en técnicas de embellecimiento de pestañas, incluyendo
-              extensiones, lifting y cuidado especializado.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20lashista%20profesional.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/micropigmentacion.png" alt="Micropigmentacion" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Micropigmentación</h3>
-            <p class="text-gray-700 mb-3">Capacitación en técnicas de maquillaje semipermanente para cejas, labios y
-              ojos, con enfoque en simetría, colorimetría e higiene.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20micropigmentacion.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/pedicura.jpg" alt="Pedicura" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Pedicura y podología</h3>
-            <p class="text-gray-700 mb-3">Aprende a realizar tratamientos estéticos y cuidados podológicos, abordando
-              desde pedicuras básicas hasta el tratamiento de afecciones comunes del pie.
-            </p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20pedicura%20y%20podologia.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/cosmetologia.jpg" alt="Cosmetologia" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Cosmetología avanzada</h3>
-            <p class="text-gray-700 mb-3">Formación especializada en el cuidado de la piel con aparatología,
-              tratamientos faciales y productos dermocosméticos.
-            </p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20cosmetologia%20avanzada.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/manicura.jpg" alt="Manicura" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Manicura profesional</h3>
-            <p class="text-gray-700 mb-3">Aprende técnicas de manicura clásica y moderna, esmaltado semipermanente,
-              decoración y cuidado de las uñas.
-            </p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20manicura%20profesional.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/cosmiatria.jpg" alt="Cosmiatria" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Cosmiatría profesional</h3>
-            <p class="text-gray-700 mb-3">Capacitación orientada al tratamiento de afecciones cutáneas mediante
-              procedimientos y productos con respaldo dermatológico.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20cosmiatria%20profesional.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/lifting.jpg" alt="Lifting de pestañas" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Lifting de pestañas</h3>
-            <p class="text-gray-700 mb-3">Curso especializado en realzar la curvatura natural de las pestañas mediante
-              técnicas de lifting y tintura para un efecto duradero sin extensiones.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20lifting%20de%20pestañas.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/depilacion laser.jpg" alt="Depilación láser" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Depilación láser</h3>
-            <p class="text-gray-700 mb-3">Aprendé a utilizar tecnología láser de forma segura y eficaz para la
-              eliminación progresiva del vello. El curso incluye teoría sobre fototipos de piel, funcionamiento del
-              equipo, cuidados pre y post tratamiento, y práctica profesional.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20depilacion%20laser.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/esteticacorporal.jpg" alt="Estética corporal" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Estética corporal</h3>
-            <p class="text-gray-700 mb-3">Formate en técnicas estéticas destinadas a modelar, tonificar y mejorar el
-              aspecto corporal.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20el%20curso%20de%20estetica%20corporal.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
-          </div>
+  <main>
+    <section class="page-hero dots">
+      <div class="wrap">
+        <div class="mark-box"></div>
+        <span class="eyebrow">Academia Aura</span>
+        <h1 data-split>Capacitaciones</h1>
+        <p class="lead">Cursos, masterclasses intensivas y carreras completas. Todas con material de por vida y modalidad
+          online o presencial.</p>
+        <div class="filters" role="group" aria-label="Filtrar por tipo">
+          <button data-filter="todo" aria-pressed="true">Todas <span>19</span></button>
+          <button data-filter="curso" aria-pressed="false">Cursos <span>11</span></button>
+          <button data-filter="masterclass" aria-pressed="false">Masterclasses <span>5</span></button>
+          <button data-filter="carrera" aria-pressed="false">Carreras <span>3</span></button>
         </div>
       </div>
+    </section>
 
-      <!-- Separador -->
-      <hr class="border-t-4 border-[#c6a9ac] rounded-full w-3/4 mx-auto my-12" />
-
-      <!-- Masterclasses -->
-      <h2 class="text-4xl md:text-5xl font-extrabold mb-10 drop-shadow-md">Masterclasses</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-16">
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/bbglow.jpg" alt="BB glow" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">BB glow</h3>
-            <p class="text-gray-700 mb-3">Aprendé la técnica coreana que unifica el tono de la piel, mejora la
-              luminosidad y reduce imperfecciones mediante la aplicación de sérums pigmentados con microneedling.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20masterclass%20de%20bb%20glow.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+    <section class="block" style="padding-top:3rem">
+      <div class="wrap courses-grid">
+        <article class="course reveal" data-kind="curso" style="--d:0">
+          <figure><img src="../img/web/extensiones-pestanas.webp" alt="Extensiones de pestañas" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Extensiones de pestañas</h3>
+            <p>Aprendé a aplicar extensiones de forma profesional, con efecto natural o volumen según el estilo de cada clienta.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de extensiones de pestañas. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/acné.jpg" alt="Acné" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Acné</h3>
-            <p class="text-gray-700 mb-3">Capacitate en el abordaje estético del acné. Conocé los tipos, causas y
-              tratamientos no invasivos para mejorar el aspecto de la piel y reducir brotes.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20masterclass%20de%20acne.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:1">
+          <figure><img src="../img/web/laminado-cejas.webp" alt="Laminado y perfilado de cejas con henna" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Laminado y perfilado de cejas con henna</h3>
+            <p>Técnicas para dar forma y definición a las cejas, usando henna para un acabado natural y más duradero.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de laminado y perfilado de cejas con henna. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/dermapen.jpg" alt="Dermapen" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Dermapen</h3>
-            <p class="text-gray-700 mb-3">Dominá el uso del dispositivo de microagujas para estimular la producción de
-              colágeno y elastina. Ideal para tratar líneas finas, cicatrices y textura irregular.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20masterclass%20de%20dermapen.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:2">
+          <figure><img src="../img/web/lashista.webp" alt="Lashista profesional" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Lashista profesional</h3>
+            <p>Formación integral en embellecimiento de pestañas: extensiones, lifting y cuidados especializados.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de lashista profesional. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/despigmentacion.jpg" alt="Despigmentación" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Despigmentación</h3>
-            <p class="text-gray-700 mb-3">Aprendé a tratar manchas en la piel con protocolos específicos y productos
-              despigmentantes, mejorando el tono y uniformidad del rostro.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20masterclass%20de%20despigmentacion.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:0">
+          <figure><img src="../img/web/micropigmentacion.webp" alt="Micropigmentación" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Micropigmentación</h3>
+            <p>Maquillaje semipermanente de cejas, labios y ojos, con foco en simetría, colorimetría e higiene.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de micropigmentación. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/bblips.png" alt="BB Lips" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">BB Lips</h3>
-            <p class="text-gray-700 mb-3">Descubrí cómo hidratar y pigmentar los labios de forma semipermanente,
-              logrando un efecto natural, saludable y duradero sin maquillaje.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 3 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20masterclass%20de%20bb%20lips.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:1">
+          <figure><img src="../img/web/pedicura.webp" alt="Pedicura y podología" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Pedicura y podología</h3>
+            <p>Desde la pedicura básica hasta el cuidado de las afecciones más comunes del pie.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de pedicura y podología. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-      </div>
-
-      <!-- Separador -->
-      <hr class="border-t-4 border-[#c6a9ac] rounded-full w-3/4 mx-auto my-12" />
-
-      <!-- Carreras -->
-      <h2 class="text-4xl md:text-5xl font-extrabold mb-10 drop-shadow-md">Carreras</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/cosmetoProf.jpg" alt="Carrera Cosmetología profesional" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Cosmetología profesional</h3>
-            <p class="text-gray-700 mb-3">Carrera orientada al cuidado, limpieza y embellecimiento de la piel sana.
-              Incluye conocimientos sobre tipos de piel, principios activos, técnicas manuales y el uso de productos
-              cosméticos adaptados a cada necesidad.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 6 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20carrera%20de%20cosmetologia%20profesional.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:2">
+          <figure><img src="../img/web/cosmetologia.webp" alt="Cosmetología avanzada" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Cosmetología avanzada</h3>
+            <p>Cuidado de la piel con aparatología, tratamientos faciales y productos dermocosméticos.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de cosmetología avanzada. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/cosmiatriaProf.jpg" alt="Carrera Cosmiatría profesional" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Cosmiatría profesional</h3>
-            <p class="text-gray-700 mb-3">Carrera orientada al cuidado, limpieza y embellecimiento de la piel sana.
-              Incluye conocimientos sobre tipos de piel, principios activos, técnicas manuales y el uso de productos
-              cosméticos adaptados a cada necesidad.</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 6 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20carrera%20de%20cosmiatria%20profesional.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:0">
+          <figure><img src="../img/web/manicura.webp" alt="Manicura profesional" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Manicura profesional</h3>
+            <p>Manicura clásica y moderna, esmaltado semipermanente, decoración y cuidado de las uñas.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de manicura profesional. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
-
-        <div
-          class="bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
-          <img src="../img/lashistaProf.jpg" alt="Carrera Lashista profesional" class="w-full h-48 object-cover">
-          <div class="p-6 flex flex-col flex-grow text-left">
-            <h3 class="text-2xl font-semibold text-[#b34060] mb-2">Lashista</h3>
-            <p class="text-gray-700 mb-3">Formación completa para convertirte en especialista en embellecimiento de
-              pestañas. Aprenderás técnicas como extensiones clásicas y volumen, lifting, diseño personalizado y
-              cuidados post-apli</p>
-            <ul class="text-sm text-gray-600 space-y-1 mb-4">
-              <li><strong>Modalidad:</strong> Online - Presencial</li>
-              <li><strong>Duración:</strong> 6 meses</li>
-            </ul>
-            <a href="https://wa.me/5493755628390?text=%C2%A1Hola%21%20Vi%20su%20web%20y%20me%20encant%C3%B3.%20Me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20la%20carrera%20de%20lashista.%20%C2%BFPodr%C3%ADas%20enviarme%20info%20sobre%20cupos%2C%20precios%20y%20horarios%3F"
-              target="_blank"
-              class="text-center mt-auto bg-[#d48299] text-white font-semibold py-2 px-4 rounded-full shadow hover:bg-[#b34060] hover:scale-105 transform transition-all duration-300">
-              ¡Quiero saber más!
-            </a>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:1">
+          <figure><img src="../img/web/cosmiatria.webp" alt="Cosmiatría" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Cosmiatría</h3>
+            <p>Tratamiento estético de afecciones de la piel con procedimientos y productos específicos.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de cosmiatría. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
           </div>
-        </div>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:2">
+          <figure><img src="../img/web/lifting.webp" alt="Lifting de pestañas" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Lifting de pestañas</h3>
+            <p>Realzá la curvatura natural de las pestañas con lifting y tintura, sin necesidad de extensiones.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de lifting de pestañas. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:0">
+          <figure><img src="../img/web/depilacion-laser.webp" alt="Depilación láser" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Depilación láser</h3>
+            <p>Uso seguro del equipo, fototipos de piel, cuidados pre y post tratamiento, y práctica profesional.</p>
+            <div class="chips"><span>Online</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de depilación láser. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="curso" style="--d:1">
+          <figure><img src="../img/web/estetica-corporal.webp" alt="Estética corporal" loading="lazy"><span class="kind">Curso</span></figure>
+          <div class="body">
+            <h3>Estética corporal</h3>
+            <p>Técnicas para modelar, tonificar y mejorar el aspecto del cuerpo.</p>
+            <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de estética corporal. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="masterclass" style="--d:2">
+          <figure><img src="../img/web/bb-glow.webp" alt="BB glow" loading="lazy"><span class="kind">Masterclass</span></figure>
+          <div class="body">
+            <h3>BB glow</h3>
+            <p>La técnica coreana que unifica el tono y aporta luminosidad con sérums pigmentados y microneedling.</p>
+            <div class="chips"><span>Online · Presencial</span><span>Intensiva</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la masterclass de BB glow. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="masterclass" style="--d:0">
+          <figure><img src="../img/web/acne.webp" alt="Acné" loading="lazy"><span class="kind">Masterclass</span></figure>
+          <div class="body">
+            <h3>Acné</h3>
+            <p>Tipos, causas y tratamientos no invasivos para mejorar el aspecto de la piel y reducir brotes.</p>
+            <div class="chips"><span>Online · Presencial</span><span>Intensiva</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la masterclass de Acné. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="masterclass" style="--d:1">
+          <figure><img src="../img/web/dermapen.webp" alt="Dermapen" loading="lazy"><span class="kind">Masterclass</span></figure>
+          <div class="body">
+            <h3>Dermapen</h3>
+            <p>Microagujas para estimular colágeno y elastina: líneas finas, cicatrices y textura irregular.</p>
+            <div class="chips"><span>Online · Presencial</span><span>Intensiva</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la masterclass de Dermapen. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="masterclass" style="--d:2">
+          <figure><img src="../img/web/despigmentacion.webp" alt="Despigmentación" loading="lazy"><span class="kind">Masterclass</span></figure>
+          <div class="body">
+            <h3>Despigmentación</h3>
+            <p>Protocolos y productos despigmentantes para tratar manchas y emparejar el tono del rostro.</p>
+            <div class="chips"><span>Online · Presencial</span><span>Intensiva</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la masterclass de Despigmentación. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="masterclass" style="--d:0">
+          <figure><img src="../img/web/bb-lips.webp" alt="BB Lips" loading="lazy"><span class="kind">Masterclass</span></figure>
+          <div class="body">
+            <h3>BB Lips</h3>
+            <p>Hidratación y pigmentación semipermanente de labios, con un efecto natural y duradero.</p>
+            <div class="chips"><span>Online · Presencial</span><span>Intensiva</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la masterclass de BB Lips. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="carrera" style="--d:1">
+          <figure><img src="../img/web/carrera-cosmetologia.webp" alt="Cosmetología profesional" loading="lazy"><span class="kind">Carrera</span></figure>
+          <div class="body">
+            <h3>Cosmetología profesional</h3>
+            <p>Cuidado, limpieza y embellecimiento de la piel sana: tipos de piel, principios activos, técnicas manuales y productos para cada necesidad.</p>
+            <div class="chips"><span>Online · Presencial</span><span>6 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la carrera de cosmetología profesional. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="carrera" style="--d:2">
+          <figure><img src="../img/web/carrera-cosmiatria.webp" alt="Cosmiatría profesional" loading="lazy"><span class="kind">Carrera</span></figure>
+          <div class="body">
+            <h3>Cosmiatría profesional</h3>
+            <p>Tratamiento estético de acné, manchas y envejecimiento, con protocolos completos, aparatología y dermocosmética.</p>
+            <div class="chips"><span>Online · Presencial</span><span>6 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la carrera de cosmiatría profesional. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
+        <article class="course reveal" data-kind="carrera" style="--d:0">
+          <figure><img src="../img/web/carrera-lashista.webp" alt="Lashista" loading="lazy"><span class="kind">Carrera</span></figure>
+          <div class="body">
+            <h3>Lashista</h3>
+            <p>Especializate en pestañas: extensiones clásicas y de volumen, lifting, diseño personalizado y cuidados post aplicación.</p>
+            <div class="chips"><span>Online · Presencial</span><span>6 meses</span></div>
+            <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la carrera de lashista. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer style="background-color:#e64e81;" class="text-white py-6 md:py-12 font-['Playfair_Display',_serif]">
-    <div class="max-w-6xl mx-auto px-4">
-      <div
-        class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-24 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-white">
-
-        <!-- Sección principal -->
-        <div class="flex flex-col items-center md:items-start px-2">
-          <h2 class="text-2xl md:text-3xl font-bold mb-1 md:mb-2">Academia Danchy</h2>
-          <p class="italic text-sm md:text-lg max-w-xs">Formando talento con corazón y dedicación.</p>
-          <p class="mt-4 md:mt-6 text-xs md:text-sm">&copy; 2025 Academia Danchy. Todos los derechos reservados.</p>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a href="../index.html" class="brand"><span class="logo">aura<span class="logo-spark mark-box"></span></span><span class="sub-line">Academia</span></a>
+          <p style="margin-top:1rem; opacity:.75; font-size:.93rem; max-width:28ch">Formando profesionales de la estética con dedicación y práctica real.</p>
         </div>
-
-        <!-- Enlaces y contacto -->
-        <div class="flex flex-col md:flex-row justify-between px-2 gap-6 md:gap-20">
-
-          <!-- Navegación -->
-          <nav class="text-xs md:text-sm flex flex-col items-center md:items-start">
-            <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-4">Navega</h3>
-            <ul class="space-y-2">
-              <li><a href="#inicio" class="hover:underline">Inicio</a></li>
-              <li><a href="#presentacion-duena" class="hover:underline">Sobre mí</a></li>
-              <li><a href="#presentacion-academia" class="hover:underline">Sobre la academia</a></li>
-              <li><a href="pages/cursos.html" class="hover:underline">Nuestras capacitaciones</a></li>
-            </ul>
-          </nav>
-
-          <!-- Contacto -->
-          <div class="text-xs md:text-sm flex flex-col items-center md:items-start">
-            <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-4">Contacto</h3>
-            <p class="mb-1">
-              <a href="mailto:academiadanchy2025@gmail.com"
-                class="underline hover:text-gray-100">academiadanchy2025@gmail.com</a>
-            </p>
-            <p class="flex items-center gap-2">
-              <a href="https://wa.me/5493755628390" target="_blank" aria-label="WhatsApp"
-                class="hover:text-gray-100 transition text-xl md:text-2xl">
-                <i class="fab fa-whatsapp"></i>
-              </a>
-              <a href="tel:+543755628390" class="hover:underline">+54 9 3755 62-8390</a>
-            </p>
-          </div>
-
-          <!-- Redes -->
-          <div class="flex flex-col items-center md:items-start text-xl md:text-2xl">
-            <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-4">Síguenos</h3>
-            <div class="flex gap-6">
-              <a href="https://www.instagram.com/academy_danchy" target="_blank" aria-label="Instagram"
-                class="hover:text-gray-100 transition">
-                <i class="fab fa-instagram"></i>
-              </a>
-            </div>
-          </div>
+        <div>
+          <h4>Navegá</h4>
+          <ul>
+            <li><a href="../index.html#academia">La academia</a></li>
+            <li><a href="../index.html#docente">Quién enseña</a></li>
+            <li><a href="../index.html#por-que">Por qué elegirnos</a></li>
+            <li><a href="cursos.html">Capacitaciones</a></li>
+          </ul>
         </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#" data-wa><i class="fab fa-whatsapp"></i>&nbsp; WhatsApp</a></li>
+            <li><span style="opacity:.8"><i class="fa-regular fa-envelope"></i>&nbsp; hola@academia-aura.demo</span></li>
+            <li><span style="opacity:.8"><i class="fab fa-instagram"></i>&nbsp; @academia.aura</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span class="demo-note">Proyecto de portfolio: la academia, la docente y los datos de contacto son ficticios.</span>
+        <span>Diseño y desarrollo: <a href="https://www.linkedin.com/in/estecheguada" target="_blank" rel="noopener">Guadalupe Esteche</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>AOS.init();</script>
+  <button class="wa-float" data-wa aria-label="Escribir por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+
+  <dialog class="wa-demo" aria-label="Vista previa del mensaje de WhatsApp">
+    <div class="wa-head"><div class="mark-box"></div><div><b>Academia Aura</b><small>en línea</small></div></div>
+    <div class="wa-chat"><p class="wa-msg"></p></div>
+    <div class="wa-foot">
+      <strong style="color:var(--ink)">Esto es una demo.</strong> En la versión real, este botón abre WhatsApp con el
+      mensaje ya escrito, listo para enviar.
+      <button class="btn btn-primary" data-close>Entendido</button>
+    </div>
+  </dialog>
+
+  <script src="../assets/aura.js"></script>
 </body>
 
 </html>

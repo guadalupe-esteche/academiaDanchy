@@ -1,326 +1,265 @@
 <!DOCTYPE html>
-<html lang="es" class="overflow-x-hidden">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Academia Danchy</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: 'Playfair Display', serif;
-    }
-  </style>
+  <title>Academia Aura · Formación en estética</title>
+  <meta name="description" content="Academia Aura: cursos, masterclasses y carreras de estética. Proyecto demostrativo de portfolio con datos ficticios.">
+  <meta name="theme-color" content="#fbf3f1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23a8445f' d='M50 4C54 38 62 46 96 50C62 54 54 62 50 96C46 62 38 54 4 50C38 46 46 38 50 4Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/aura.css">
 </head>
 
-<body class="text-sm md:text-base text-gray-800 bg-white overflow-x-hidden">
-  <header style="background-color: #c6a9ac;" class="shadow-lg fixed top-0 left-0 w-full z-50 transition-shadow">
-    <nav class="container mx-auto flex justify-between items-center px-6 py-6 max-w-7xl">
-      <a href="#inicio" class="flex items-center gap-2">
-        <img src="img/logo.png" alt="Logo" class="h-12 md:h-14 lg:h-16 transition-all duration-300">
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Principal">
+      <a href="#inicio" class="brand" aria-label="Academia Aura, inicio">
+        <span class="logo">aura<span class="logo-spark mark-box"></span></span>
+        <span class="sub-line">Academia</span>
       </a>
-      <button id="menu-toggle" class="text-white md:hidden focus:outline-none">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
       </button>
-      <ul id="menu" class="hidden md:flex gap-6 text-white text-lg md:text-xl font-medium tracking-wide">
-        <li><a href="#inicio" class="hover:text-[#fd0a60] transition-colors duration-200">Inicio</a></li>
-        <li><a href="#presentacion-duena" class="hover:text-[#fd0a60] transition-colors duration-200">Sobre mí</a></li>
-        <li><a href="#presentacion-academia" class="hover:text-[#fd0a60] transition-colors duration-200">Sobre la academia</a></li>
-        <li><a href="#certificacion-occape" class="hover:text-[#fd0a60] transition-colors duration-200">Occape y avales</a></li>
-        <li><a href="pages/cursos.html" class="hover:text-[#fd0a60] transition-colors duration-200">Capacitaciones</a></li>
+      <ul class="nav-links">
+        <li><a href="#academia">La academia</a></li>
+        <li><a href="#por-que">Por qué elegirnos</a></li>
+        <li><a href="pages/cursos.html">Capacitaciones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
-    <div id="mobile-menu" class="md:hidden hidden bg-[#c88a97]/90 backdrop-blur-md text-white px-6 pb-4">
-      <ul class="flex flex-col gap-4 text-lg font-medium">
-        <li><a href="#inicio" class="hover:text-[#fd0a60]">Inicio</a></li>
-        <li><a href="#presentacion-duena" class="hover:text-[#fd0a60]">Sobre mí</a></li>
-        <li><a href="#presentacion-academia" class="hover:text-[#fd0a60]">Sobre la academia</a></li>
-        <li><a href="#certificacion-occape" class="hover:text-[#fd0a60] transition-colors duration-200">Occape y avales</a></li>
-        <li><a href="pages/cursos.html" class="hover:text-[#fd0a60]">Capacitaciones</a></li>
-      </ul>
-    </div>
-    <script>
-      const toggle = document.getElementById('menu-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      toggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      window.addEventListener("scroll", function () {
-        const header = document.querySelector("header");
-        header.classList.toggle("shadow-xl", window.scrollY > 10);
-      });
-    </script>
   </header>
 
-  <section id="inicio" class="pt-24 min-h-screen flex flex-col md:flex-row">
-    <!-- Texto -->
-    <div class="w-full md:w-1/2 flex flex-col justify-center px-6 md:px-20 py-10 bg-[#fce4e8] text-[#5a2d36]">
-      <h1 data-aos="fade-right" data-aos-delay="0"
-        class="text-4xl md:text-5xl font-['Playfair_Display',_serif] font-bold mb-6 leading-tight text-center md:text-left">
-        Academia Danchy<br><span class="text-[#d48299]">Aprendé. Emprendé. Brillá.</span>
-      </h1>
-
-      <p data-aos="fade-right" data-aos-delay="200"
-        class="text-base md:text-lg mb-6 max-w-md text-[#6b3c4a] text-center md:text-left mx-auto md:mx-0">
-        Te enseñamos lo que necesitás para empezar en estética, paso a paso, sin apuro y con apoyo real.
-      </p>
-
-      <div data-aos="fade-right" data-aos-delay="400" class="text-center md:text-left">
-        <a href="pages/cursos.html"
-          class="bg-[#d48299] text-white font-semibold px-6 py-3 rounded-full shadow-md hover:bg-[#b34060] transition duration-300 inline-block">
-          Ver Capacitaciones
-        </a>
-      </div>
-
-      <p data-aos="fade-right" data-aos-delay="500" class="mt-4 text-sm italic text-[#9c4e61] text-center md:text-left">
-        ¡Inscripciones abiertas todo el año!
-      </p>
-
-      <!-- Métricas -->
-      <div data-aos="fade-right" data-aos-delay="600"
-        class="hidden md:flex flex-col md:flex-row justify-between items-center gap-6 mt-10 text-center text-sm font-medium text-[#7a3147] max-w-4xl mx-auto">
-        <div class="flex-1">
-          <p class="text-lg font-bold mb-1">En crecimiento</p>
-          <p class="text-xs">Un proyecto que evoluciona junto a vos</p>
-        </div>
-        <div class="flex-1">
-          <p class="text-lg font-bold mb-1">100%</p>
-          <p class="text-xs">Formación con aval profesional</p>
-        </div>
-        <div class="flex-1">
-          <p class="text-lg font-bold mb-1">Desde 2023</p>
-          <p class="text-xs">Educando con compromiso</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Imagen -->
-    <div class="w-full md:w-1/2 relative">
-      <!-- Imagen -->
-      <div class="min-h-[400px] md:h-full bg-cover bg-center" style="background-image: url('img/index.jpg');">
-      </div>
-
-      <!-- Degradado lateral -->
-      <div
-        class="hidden md:block absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-[#fce4e8] to-transparent pointer-events-none">
-      </div>
-
-      <!-- Degradado vertical en mobile -->
-      <div
-        class="block md:hidden absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#fce4e8] to-transparent pointer-events-none">
-      </div>
-    </div>
-  </section>
-
-  <section id="presentacion-duena" class="bg-white py-16 px-6 min-h-screen flex items-center justify-center">
-    <div class="container mx-auto flex flex-col md:flex-row items-center gap-10 max-w-4xl">
-      <div class="md:w-1/3 flex justify-center" data-aos="fade-right" data-aos-duration="1000">
-        <img src="img/dueña.jpg" alt="Dueña de la Academia Danchy"
-          class="rounded-full w-80 h-80 object-cover shadow-lg border-4 border-[#f9d5d3]">
-      </div>
-      <div class="md:w-2/3 text-center md:text-left" data-aos="fade-left" data-aos-duration="1000">
-        <h2 class="text-4xl font-bold mb-4 text-[#d48299] font-['Playfair_Display',_serif]">Sobre mí</h2>
-        <p class="text-lg text-gray-700 leading-relaxed">
-          ¡Hola! Soy Danchy Micaela Steinbrener, cosmetóloga, cosmiatra y dermocosmiatra, matriculada y avalada en más
-          de 10 países. Me capacité en varias instituciones de gestión privada, así como en otras ramas complementarias
-          de la estética.
-          <br>
-          Mi meta es capacitarte como profesional, ayudarte a reinventarte en el ámbito laboral y acompañarte para que
-          avances con éxito, sin miedo al fracaso.
-        </p>
-        <p class="mt-4 text-md text-gray-600">
-          "La educación es el arma más poderosa que puedes usar para cambiar el mundo." - Nelson Mandela
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="presentacion-academia"
-    class="py-16 px-6 w-full bg-gradient-to-t from-[#d48299] to-[#f9d5d3] flex justify-center items-center">
-    <div class="max-w-4xl w-full bg-white shadow-2xl rounded-2xl p-8 md:p-12 text-center text-gray-800"
-      data-aos="fade-up" data-aos-duration="1200">
-
-      <h2
-        class="text-4xl md:text-5xl font-extrabold mb-6 text-[#d48299] font-['Playfair_Display',_serif] drop-shadow-md">
-        Aprendé a tu ritmo
-      </h2>
-
-      <p class="mb-6 text-lg md:text-xl leading-relaxed text-gray-700 font-medium">
-        Vas a tener acceso al material de por vida y una enseñanza 100% personalizada. Cada capacitación está pensada para que
-        avances con seguridad, sin apuro y con el apoyo que necesitás.
-      </p>
-
-      <div class="text-[#7a3147] font-medium space-y-2 mb-10 text-base md:text-lg">
-        <p>📅 Manejás tus tiempos: estudiá cuando quieras.</p>
-        <p>💳 Abonás por única vez, sin cuotas ni pagos por clase.</p>
-        <p>👜 Aceptamos todos los medios de pago.</p>
-      </div>
-
-      <a href="pages/cursos.html"
-        class="inline-block bg-gradient-to-r from-[#e64e81] to-[#b34060] text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:scale-105 transform transition-all duration-300">
-        Ver capacitaciones disponibles
-      </a>
-    </div>
-  </section>
-
-
-
-  <section id="certificacion-occape" class="w-full bg-gradient-to-b from-[#d48299] to-[#f9d5d3] px-6 py-20">
-    <div
-      class="flex flex-col w-full bg-white max-w-[1100px] mx-auto shadow-2xl rounded-2xl overflow-hidden animate__animated animate__fadeInUp items-center relative"
-      data-aos="fade-up" data-aos-duration="1000" data-aos-offset="200">
-
-      <img src="img/certif-occape.png" href="https://www.occape.com.ar/" alt="Certificación OCCAPE"
-        class="absolute top-4 right-4 w-24 md:w-28 lg:w-32 opacity-90 drop-shadow-xl pointer-events-none select-none z-10" />
-
-      <div class="w-full text-gray-700 p-8 md:p-12 flex flex-col justify-center text-left">
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-[#e64e81] font-['Playfair_Display',_serif]">
-          Certificación Profesional OCCAPE
-        </h2>
-        <p class="mb-4 text-lg leading-relaxed">
-          Nuestra academia cuenta con la certificación oficial de <strong>OCCAPE</strong>, la
-          <em>Organización de Certificación y Categorización Argentina de Peluquería y Estética</em>. Esta
-          entidad es reconocida por su labor en garantizar <br> la calidad educativa y profesional en el ámbito estético
-          a
-          nivel nacional e internacional.
-        </p>
-        <p class="mb-6 text-lg leading-relaxed">
-          Esta acreditación representa nuestro compromiso con la excelencia formativa, respaldando nuestros programas
-          con altos estándares pedagógicos y técnicos. Al elegir formarte con nosotros, tenés la tranquilidad de
-          recibir una educación confiable, avalada y reconocida en el mercado profesional.
-        </p>
-        <h3 class="text-xl md:text-2xl font-semibold text-[#b34060] mt-4 mb-4 font-['Playfair_Display',_serif]">
-          ¿Qué implica para vos como estudiante?
-        </h3>
-        <ul class="space-y-3">
-          <li class="flex items-start text-base justify-start text-left">
-            <svg class="flex-shrink-0 w-6 h-6 text-[#e64e81] mr-3 mt-1" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <div>
-              <strong class="text-gray-800">Formación de Calidad:</strong> Programas diseñados bajo criterios exigentes
-              y actualizados para tu desarrollo profesional.
+  <main>
+    <!-- ===== Inicio: el nombre se desarma y la foto en arco toma protagonismo ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero-stage">
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <h1 class="wordmark"><span data-split>aura</span><span class="wm-spark mark-box"></span></h1>
+            <p class="hero-sub sub-line">Academia de estética</p>
+            <p class="hero-tag">Aprendé. <b>Emprendé.</b> Brillá.</p>
+            <div class="hero-actions">
+              <a href="pages/cursos.html" class="btn btn-primary">Ver capacitaciones</a>
+              <a href="#academia" class="btn btn-ghost">Conocer la academia</a>
             </div>
-          </li>
-          <li class="flex items-start text-base justify-start text-left">
-            <svg class="flex-shrink-0 w-6 h-6 text-[#e64e81] mr-3 mt-1" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
-              </path>
-            </svg>
-            <div>
-              <strong class="text-gray-800">Certificación Oficial:</strong> Tus diplomas estarán respaldados por OCCAPE,
-              garantizando su reconocimiento.
-            </div>
-          </li>
-          <li class="flex items-start text-base justify-start text-left">
-            <svg class="flex-shrink-0 w-6 h-6 text-[#e64e81] mr-3 mt-1" fill="none" stroke="currentColor"
-              viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-            </svg>
-            <div>
-              <strong class="text-gray-800">Mayor Proyección Laboral:</strong> Amplía tus oportunidades en el mercado
-              profesional, tanto en Argentina como a nivel internacional.
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-    </div>
-  </section>
-
-  <footer style="background-color:#e64e81;" class="text-white py-6 md:py-12 font-['Playfair_Display',_serif]">
-    <div class="max-w-6xl mx-auto px-4">
-      <div
-        class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-24 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-white">
-
-        <!-- Sección principal -->
-        <div class="flex flex-col items-center md:items-start px-2">
-          <h2 class="text-2xl md:text-3xl font-bold mb-1 md:mb-2">Academia Danchy</h2>
-          <p class="italic text-sm md:text-lg max-w-xs">Formando talento con corazón y dedicación.</p>
-          <p class="mt-4 md:mt-6 text-xs md:text-sm">&copy; 2025 Academia Danchy. Todos los derechos reservados.</p>
-        </div>
-
-        <!-- Enlaces y contacto -->
-        <div class="flex flex-col md:flex-row justify-between px-2 gap-6 md:gap-20">
-
-          <!-- Navegación -->
-          <nav class="text-xs md:text-sm flex flex-col items-center md:items-start">
-            <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-4">Navega</h3>
-            <ul class="space-y-2">
-              <li><a href="#inicio" class="hover:underline">Inicio</a></li>
-              <li><a href="#presentacion-duena" class="hover:underline">Sobre mí</a></li>
-              <li><a href="#presentacion-academia" class="hover:underline">Sobre la academia</a></li>
-              <li><a href="pages/cursos.html" class="hover:underline">Nuestras capacitaciones</a></li>
-            </ul>
-          </nav>
-
-          <!-- Contacto -->
-          <div class="text-xs md:text-sm flex flex-col items-center md:items-start">
-            <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-4">Contacto</h3>
-            <p class="mb-1">
-              <a href="mailto:academiadanchy2025@gmail.com"
-                class="underline hover:text-gray-100">academiadanchy2025@gmail.com</a>
-            </p>
-            <p class="flex items-center gap-2">
-              <a href="https://wa.me/5493755628390" target="_blank" aria-label="WhatsApp"
-                class="hover:text-gray-100 transition text-xl md:text-2xl">
-                <i class="fab fa-whatsapp"></i>
-              </a>
-              <a href="tel:+543755628390" class="hover:underline">+54 9 3755 62-8390</a>
-            </p>
-          </div>
-
-          <!-- Redes -->
-          <div class="flex flex-col items-center md:items-start text-xl md:text-2xl">
-            <h3 class="text-xl md:text-2xl font-semibold mb-2 md:mb-4">Síguenos</h3>
-            <div class="flex gap-6">
-              <a href="https://www.instagram.com/academy_danchy" target="_blank" aria-label="Instagram"
-                class="hover:text-gray-100 transition">
-                <i class="fab fa-instagram"></i>
-              </a>
+            <p class="hero-note">Inscripciones abiertas todo el año</p>
+            <div class="hero-caption cap-desk" aria-hidden="true">
+              <p>Te enseñamos lo que necesitás para empezar en estética, <em>paso a paso.</em></p>
+              <small>Online y presencial · Material de por vida</small>
             </div>
           </div>
 
+          <div class="arch-wrap">
+            <div class="arch-spark mark-box"></div>
+            <div class="arch">
+              <img src="img/web/hero.webp" alt="Estudiante con mascarilla facial sonriendo" fetchpriority="high">
+              <div class="cap-mob" aria-hidden="true"><p>Te enseñamos lo que necesitás para empezar en estética, paso a paso.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-hint">Deslizá<i></i></div>
+      </div>
+    </section>
+
+    <!-- ===== La academia ===== -->
+    <section class="block dots" id="academia">
+      <div class="wrap">
+        <span class="eyebrow reveal">La academia</span>
+        <h2 class="section-title reveal" style="--d:1">Aprendé <em>a tu ritmo</em></h2>
+        <p class="lead reveal" style="--d:2">Tenés acceso al material de por vida y una enseñanza personalizada. Cada
+          capacitación está pensada para que avances con seguridad, sin apuro y con el apoyo que necesitás.</p>
+
+        <div class="grid-3">
+          <article class="card reveal" style="--d:0">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2 2 4-4" /></svg></div>
+            <h3>Manejás tus tiempos</h3>
+            <p>Estudiás cuando quieras y desde donde quieras. Las clases quedan grabadas.</p>
+          </article>
+          <article class="card reveal" style="--d:1">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" /></svg></div>
+            <h3>Pago único</h3>
+            <p>Abonás una sola vez. Sin cuotas sorpresa ni pagos por clase.</p>
+          </article>
+          <article class="card reveal" style="--d:2">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5" /><path d="M2.5 10h19M6.5 15h3" /></svg></div>
+            <h3>Todos los medios de pago</h3>
+            <p>Transferencia, tarjeta o efectivo. Elegís la forma que te quede más cómoda.</p>
+          </article>
+        </div>
+
+        <div class="stats">
+          <div class="reveal" style="--d:0"><strong>19</strong><span>capacitaciones</span></div>
+          <div class="reveal" style="--d:1"><strong>3</strong><span>formatos de cursada</span></div>
+          <div class="reveal" style="--d:2"><strong>∞</strong><span>acceso al material</span></div>
         </div>
       </div>
+    </section>
 
-      <!-- Créditos del desarrollador -->
-      <div class="mt-8 pt-4 border-t border-white text-center text-xs md:text-sm">
-        <p>
-          Desarrollado por 
-          <a href="https://www.linkedin.com/in/estecheguada" target="_blank"
-            class="underline hover:text-gray-100 font-semibold">
-            Guadalupe Esteche
-          </a>
+    <!-- ===== Quién enseña ===== -->
+    <section class="block" id="docente">
+      <div class="wrap teacher">
+        <div class="teacher-avatar reveal">
+          <div class="mark-box"></div>
+          <span class="tag">Directora y docente</span>
+        </div>
+        <div>
+          <span class="eyebrow reveal">Quién enseña</span>
+          <h2 class="section-title reveal" style="--d:1">Hola, soy <em>Lucía</em></h2>
+          <p class="lead reveal" style="--d:2">Cosmetóloga y cosmiatra, con años de trabajo en gabinete y en el aula.
+            Armé Aura para que aprender estética sea claro, cercano y posible, también si nunca estudiaste nada del
+            rubro.</p>
+          <p class="lead reveal" style="--d:3" >Mi meta es acompañarte a formarte como profesional y a dar tus primeros
+            pasos para trabajar por tu cuenta.</p>
+          <blockquote class="reveal" style="--d:4">“Lo que se aprende con las manos, se aprende para siempre.”</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Por qué elegirnos (reemplaza la sección de avales) ===== -->
+    <section class="block why" id="por-que">
+      <div class="wrap" style="text-align:center">
+        <div class="bubble">¿Te contamos por qué?</div>
+        <div class="peek mark-box"></div>
+        <span class="eyebrow reveal">Por qué elegirnos</span>
+        <h2 class="section-title reveal" style="--d:1">Formación con <em>práctica real</em></h2>
+        <p class="lead reveal" style="--d:2; margin-inline:auto">Más que clases: un acompañamiento completo para que
+          salgas con confianza y con ganas de trabajar.</p>
+      </div>
+      <div class="wrap grid-4" style="text-align:left">
+        <article class="card reveal" style="--d:0">
+          <span class="num">01</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 013 0V11M10 10V4.5a1.5 1.5 0 013 0V10M13 10V5.5a1.5 1.5 0 013 0V12M16 9.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1a6 6 0 01-5.2-3L3.5 13a1.5 1.5 0 012.6-1.5L7 13" /></svg></div>
+          <h3>Práctica desde el principio</h3>
+          <p>Trabajás con productos y casos reales en cada módulo, no solo con teoría.</p>
+        </article>
+        <article class="card reveal" style="--d:1">
+          <span class="num">02</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5" /><path d="M9 13.8L7.5 21l4.5-2.5 4.5 2.5-1.5-7.2" /></svg></div>
+          <h3>Certificado de la academia</h3>
+          <p>Al aprobar cada capacitación recibís tu certificado para sumar a tu perfil profesional.</p>
+        </article>
+        <article class="card reveal" style="--d:2">
+          <span class="num">03</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 01-11.6 7.1L4 20l1-4.2A8 8 0 1120 12z" /><path d="M9 11h.01M12 11h.01M15 11h.01" /></svg></div>
+          <h3>Seguimiento personalizado</h3>
+          <p>Grupos reducidos y consultas por mensaje para que nunca te quedes con dudas.</p>
+        </article>
+        <article class="card reveal" style="--d:3">
+          <span class="num">04</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10" /><path d="M9.5 20v-6h5v6" /></svg></div>
+          <h3>Herramientas para emprender</h3>
+          <p>Te guiamos para armar tu espacio, fijar precios y conseguir tus primeras clientas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Destacadas ===== -->
+    <section class="block" id="destacadas">
+      <div class="wrap">
+        <span class="eyebrow reveal">Capacitaciones</span>
+        <h2 class="section-title reveal" style="--d:1">Las más <em>elegidas</em></h2>
+        <div class="grid-3">
+          <article class="course reveal" style="--d:0">
+            <figure><img src="img/web/extensiones-pestanas.webp" alt="Aplicación de extensiones de pestañas" loading="lazy"><span class="kind">Curso</span></figure>
+            <div class="body">
+              <h3>Extensiones de pestañas</h3>
+              <p>Aplicación profesional con efecto natural o volumen, según el estilo de cada clienta.</p>
+              <div class="chips"><span>Online · Presencial</span><span>3 meses</span></div>
+              <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre el curso de extensiones de pestañas. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+            </div>
+          </article>
+          <article class="course reveal" style="--d:1">
+            <figure><img src="img/web/carrera-cosmiatria.webp" alt="Tratamiento facial en gabinete" loading="lazy"><span class="kind">Carrera</span></figure>
+            <div class="body">
+              <h3>Cosmiatría profesional</h3>
+              <p>Tratamiento estético de acné, manchas y envejecimiento con protocolos y aparatología.</p>
+              <div class="chips"><span>Online · Presencial</span><span>6 meses</span></div>
+              <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la carrera de cosmiatría profesional. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+            </div>
+          </article>
+          <article class="course reveal" style="--d:2">
+            <figure><img src="img/web/bb-glow.webp" alt="Tratamiento BB glow" loading="lazy"><span class="kind">Masterclass</span></figure>
+            <div class="body">
+              <h3>BB glow</h3>
+              <p>La técnica coreana para unificar el tono y darle luminosidad a la piel.</p>
+              <div class="chips"><span>Online · Presencial</span><span>Intensiva</span></div>
+              <a href="#" class="btn btn-primary" data-wa="¡Hola! Vi la web de Academia Aura y me gustaría saber más sobre la masterclass de BB glow. ¿Me pasan info de cupos, precios y horarios?">Consultar</a>
+            </div>
+          </article>
+        </div>
+        <p class="reveal" style="text-align:center; margin-top:2.5rem">
+          <a href="pages/cursos.html" class="btn btn-ghost">Ver las 19 capacitaciones →</a>
         </p>
       </div>
+    </section>
 
+    <!-- ===== Contacto ===== -->
+    <section class="wrap" id="contacto">
+      <div class="cta reveal">
+        <div class="mark-box"></div>
+        <div>
+          <h2>¿Tenés dudas? Escribinos</h2>
+          <p>Te respondemos por WhatsApp con cupos, precios y horarios de la capacitación que te interesa.</p>
+        </div>
+        <div class="actions">
+          <a href="#" class="btn btn-light" data-wa><i class="fab fa-whatsapp"></i> Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a href="#inicio" class="brand"><span class="logo">aura<span class="logo-spark mark-box"></span></span><span class="sub-line">Academia</span></a>
+          <p style="margin-top:1rem; opacity:.75; font-size:.93rem; max-width:28ch">Formando profesionales de la estética con dedicación y práctica real.</p>
+        </div>
+        <div>
+          <h4>Navegá</h4>
+          <ul>
+            <li><a href="#academia">La academia</a></li>
+            <li><a href="#docente">Quién enseña</a></li>
+            <li><a href="#por-que">Por qué elegirnos</a></li>
+            <li><a href="pages/cursos.html">Capacitaciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#" data-wa><i class="fab fa-whatsapp"></i>&nbsp; WhatsApp</a></li>
+            <li><span style="opacity:.8"><i class="fa-regular fa-envelope"></i>&nbsp; hola@academia-aura.demo</span></li>
+            <li><span style="opacity:.8"><i class="fab fa-instagram"></i>&nbsp; @academia.aura</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span class="demo-note">Proyecto de portfolio: la academia, la docente y los datos de contacto son ficticios.</span>
+        <span>Diseño y desarrollo: <a href="https://www.linkedin.com/in/estecheguada" target="_blank" rel="noopener">Guadalupe Esteche</a></span>
+      </div>
     </div>
   </footer>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init();
-  </script>
+  <button class="wa-float" data-wa aria-label="Escribir por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+
+  <dialog class="wa-demo" aria-label="Vista previa del mensaje de WhatsApp">
+    <div class="wa-head"><div class="mark-box"></div><div><b>Academia Aura</b><small>en línea</small></div></div>
+    <div class="wa-chat"><p class="wa-msg"></p></div>
+    <div class="wa-foot">
+      <strong style="color:var(--ink)">Esto es una demo.</strong> En la versión real, este botón abre WhatsApp con el
+      mensaje ya escrito, listo para enviar.
+      <button class="btn btn-primary" data-close>Entendido</button>
+    </div>
+  </dialog>
+
+  <script src="assets/aura.js"></script>
 </body>
 
 </html>
